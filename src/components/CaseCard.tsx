@@ -16,6 +16,7 @@ interface CaseCardProps {
   sections: string[];
   score: number;
   index?: number;
+  onClick?: () => void;
 }
 
 const priorityConfig: Record<PriorityLevel, { label: string; variant: "critical" | "high" | "medium" | "low" }> = {
@@ -36,6 +37,7 @@ const CaseCard = ({
   sections,
   score,
   index = 0,
+  onClick,
 }: CaseCardProps) => {
   const config = priorityConfig[priority];
 
@@ -44,6 +46,14 @@ const CaseCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={(event) => {
+        if (onClick && (event.key === "Enter" || event.key === " ")) {
+          onClick();
+        }
+      }}
     >
       <Card className="bg-gradient-card border-navy-lighter hover:border-gold/30 transition-all duration-300 shadow-card hover:shadow-gold group cursor-pointer">
         <CardHeader className="pb-3">
